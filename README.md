@@ -40,3 +40,18 @@ The users would like data to be retained through sessions, quick to update, inte
     - Atleast a light and dark theme (pref not black and white so check contrast of chosen colours)
 - Threads (EF)
     -In side a messeging bored the ability to reply and start a side conversation
+    
+## System Flow
+
+- User logs in
+- User selects which board they want to message on or creates a new board
+- User can send a message in that board or start a thread
+- User can message within that thread if they start it
+- Messages should auto update
+
+- A user should be able to delete their own comment
+- A boards admin should be able to delete any commment 
+
+# Testing Plan
+
+
