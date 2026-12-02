@@ -21,7 +21,7 @@ header h1 {
 }
 
 
-/* ---- Main Layout ---- */
+
 
 main {
     padding-top: 20px;
@@ -40,4 +40,10 @@ section {
 section h2 {
     font-size: 1.4rem;
     margin-bottom: 15px;
+}
+/* ---- Form Layout ---- */
+form {
+    background-color: #ffffff;
+    padding: 20px;
+    text-align: center;
 }
