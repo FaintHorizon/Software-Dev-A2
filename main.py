@@ -21,7 +21,7 @@ def main():
 
 # ---- Coming Soon Page ----
 
-@app.route("/CS")
+@app.route("/soon")
 def comingSoon():
     return flask.render_template("CS.html")
 
