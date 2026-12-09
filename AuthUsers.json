@@ -1,0 +1,13 @@
+{
+    "Users":
+        {"TestUser":"TestPassword",
+        "Bob":"BobPassword"
+        
+        },
+    "Admin":
+        {
+        "TestUser":1,
+        "Bob":0
+        }
+
+}
