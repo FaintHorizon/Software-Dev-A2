@@ -35,20 +35,28 @@
     <main class="container-fluid">
         <div class="row">
 
-            <!-- Forum List -->
-            <section class="col-md-3">
-                <h2>Forums</h2>
+
+<!-- Forum List -->
+<section class="col-md-3">
+    <h2>Forums</h2>
+
+    <!-- Search Forums -->
+    <div class="mb-3">
+        <input type="text" id="forumSearch" class="form-control"
+            placeholder="Search forums...">
+    </div>
 
                 <!-- Existing Forums -->
-                {% for forum in forums %}
-                    <div class="card mb-2">
-                        <div class="card-body">
-                            <div class="message-footer">
-                                <h5>
-                                    <a href="/forum/{{ forum[0] }}">
-                                        {{ forum[1] }}
-                                    </a>
-                                </h5>
+                <div id="forumList">
+                    {% for forum in forums %}
+                        <div class="card mb-2 forum-item">
+                            <div class="card-body">
+                                <div class="message-footer">
+                                    <h5>
+                                        <a href="/forum/{{ forum[0] }}">
+                                            {{ forum[1] }}
+                                        </a>
+                                    </h5>
 
                                 <!-- Delete Forum Button -->
                                 {% if forum[2] == session["user"] or session.get("admin") == 1 %}
@@ -69,6 +77,8 @@
                 {% else %}
                     <p>No forums have been created yet.</p>
                 {% endfor %}
+                <p id="noForumResults" style="display: none;">No matching forums found.</p>
+            </div>
 
                 <!-- Create Forum -->
                 <form action="/createForum" method="POST">
@@ -77,7 +87,6 @@
                         <input type="text" id="forumName" name="forumName" class="form-control"
                             placeholder="Enter forum name" maxlength="100" required>
                     </div>
-                    <!-- SUBMIT -->
                     <button type="submit" class="btn btn-outline-primary w-100">
                         Create Forum
                     </button>
@@ -263,5 +272,30 @@
             updateIcons();
         });
     </script>
+
+    <!-- ---- Forum Search ---- -->
+<script>
+    const forumSearch = document.getElementById("forumSearch");
+    const forumItems = document.querySelectorAll(".forum-item");
+    const noForumResults = document.getElementById("noForumResults");
+
+    forumSearch.addEventListener("input", function () {
+        const searchText = forumSearch.value.toLowerCase().trim();
+        let visibleForums = 0;
+
+        forumItems.forEach(function (forum) {
+            const forumName = forum.querySelector("h5").textContent.toLowerCase();
+            const matches = forumName.includes(searchText);
+
+            forum.style.display = matches ? "" : "none";
+
+            if (matches) {
+                visibleForums++;
+            }
+        });
+
+        noForumResults.style.display = visibleForums === 0 ? "" : "none";
+    });
+</script>
 </body>
 </html>
