@@ -25,24 +25,36 @@
 
 
     <!-- ---- Main Layout ---- -->
-            <!-- FORM -->
-            <form action="main.html">
-            
-                <div class="mb-3">
-                    <label for="email" class="form-label">Email:</label>
-                    <input type="email" id="email" class="form-control" placeholder="Example@company.com" required>
-                </div>
 
-                <div class="mb-3">
-                    <label for="password" class="form-label">Password:</label>
-                    <input type="password" id="password" class="form-control" placeholder="Enter Password Here" required>
-                </div>
+    <!-- FORM -->
+    <form action="/login" method="POST">
 
-                <!-- SUBMIT -->
-                <button type="submit" class="btn btn-outline-primary w-100">
-                    Login
-                </button>
+        {% if error %}
+            <div class="alert alert-danger">
+                {{ error }}
+            </div>
+        {% endif %}
 
+        <div class="mb-3">
+            <label for="email" class="form-label">Email:</label>
+            <input type="email" id="email" name="email"
+                class="form-control"
+                placeholder="Example@company.com" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="password" class="form-label">Password:</label>
+            <input type="password" id="password" name="password"
+                class="form-control"
+                placeholder="Enter Password Here" required>
+        </div>
+
+        <!-- SUBMIT -->
+        <button type="submit" class="btn btn-outline-primary w-100">
+            Login
+        </button>
+
+    </form>
 
 </body>
 </html>
