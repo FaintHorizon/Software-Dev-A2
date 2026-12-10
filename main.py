@@ -11,11 +11,8 @@ app = flask.Flask(__name__, template_folder=".")
 # ---- Authentication Setup ----
 
 fernetKey = input("Please enter your Fernet key:\n")
-
 cipherSuite = Fernet(fernetKey.encode())
-
 app.secret_key = secrets.token_hex(32)
-
 
 # ---- Main Page ----
 
@@ -23,12 +20,10 @@ app.secret_key = secrets.token_hex(32)
 def index():
     return flask.render_template("index.html")
 
-
 # ---- Login Authentication ----
 
 @app.route("/login", methods=["POST"])
 def login():
-
     email = flask.request.form.get("email", "").strip().lower()
     password = flask.request.form.get("password", "")
 
@@ -40,19 +35,16 @@ def login():
     encryptedPassword = userData["Users"].get(email)
 
     if encryptedPassword:
-
         try:
             storedPassword = cipherSuite.decrypt(
                 encryptedPassword.encode()
             ).decode()
 
             if storedPassword == password:
-
                 flask.session["user"] = email
                 flask.session["admin"] = userData["Admin"].get(email, 0)
 
                 return flask.redirect("/main")
-
         except InvalidToken:
             pass
 
@@ -61,17 +53,64 @@ def login():
         error="Invalid email or password."
     )
 
+# ---- Database Setup ----
+
+def createDatabase():
+    connection = sqlite3.connect("database.db")
+    # Enabling foreign keys
+    connection.execute("PRAGMA foreign_keys = ON")
+    cursor = connection.cursor()
+
+    # Creating Forums Table
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS Forums (
+            ForumID INTEGER PRIMARY KEY AUTOINCREMENT,
+            ForumName TEXT NOT NULL,
+            CreatedBy TEXT NOT NULL,
+            CreatedAt TEXT DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+
+    # Creating Messages Table
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS Messages (
+            MessageID INTEGER PRIMARY KEY AUTOINCREMENT,
+            ForumID INTEGER NOT NULL,
+            CreatedBy TEXT NOT NULL,
+            Content TEXT NOT NULL,
+            CreatedAt TEXT DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (ForumID)
+            REFERENCES Forums(ForumID)
+            ON DELETE CASCADE
+        )
+    """)
+
+    # Creating Threads Table
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS Threads (
+            ThreadID INTEGER PRIMARY KEY AUTOINCREMENT,
+            MessageID INTEGER NOT NULL,
+            CreatedBy TEXT NOT NULL,
+            Content TEXT NOT NULL,
+            CreatedAt TEXT DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (MessageID)
+            REFERENCES Messages(MessageID)
+            ON DELETE CASCADE
+        )
+    """)
+
+    connection.commit()
+    connection.close()
+
+    print("Database initialised successfully.")
 
 # ---- Forum Page ----
 
 @app.route("/main")
 def main():
-
     if "user" not in flask.session:
         return flask.redirect("/")
-
     return flask.render_template("main.html")
-
 
 # ---- Coming Soon Page ----
 
@@ -84,13 +123,11 @@ def comingSoon():
 
 @app.route("/logout")
 def logout():
-
     flask.session.clear()
-
     return flask.redirect("/")
-
 
 # ---- Run Application ----
 
 if __name__ == "__main__":
+    createDatabase()
     app.run(debug=True, use_reloader=False)
