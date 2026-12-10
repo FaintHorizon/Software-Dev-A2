@@ -35,16 +35,15 @@
     <main class="container-fluid">
         <div class="row">
 
+            <!-- Forum List -->
+            <section class="col-md-3 forum-column">
+                <h2>Forums</h2>
 
-<!-- Forum List -->
-<section class="col-md-3">
-    <h2>Forums</h2>
-
-    <!-- Search Forums -->
-    <div class="mb-3">
-        <input type="text" id="forumSearch" class="form-control"
-            placeholder="Search forums...">
-    </div>
+                <!-- Search Forums -->
+                <div class="mb-3">
+                    <input type="text" id="forumSearch" class="form-control"
+                        placeholder="Search forums...">
+                </div>
 
                 <!-- Existing Forums -->
                 <div id="forumList">
@@ -94,7 +93,7 @@
             </section>
 
             <!-- Messages -->
-            <section class="col-md-6">
+            <section class="col-md-6 message-column">
                 {% if selectedForum %}
                     <h2>{{ selectedForum[1] }}</h2>
 
@@ -161,7 +160,7 @@
             </section>
 
             <!-- Threads -->
-            <section class="col-md-3">
+            <section class="col-md-3 thread-column">
                 <h2>Threads</h2>
 
                 {% if selectedMessage %}
@@ -259,7 +258,6 @@
                 }
             });
         }
-
         updateThemeButton();
         updateIcons();
 
@@ -274,28 +272,23 @@
     </script>
 
     <!-- ---- Forum Search ---- -->
-<script>
-    const forumSearch = document.getElementById("forumSearch");
-    const forumItems = document.querySelectorAll(".forum-item");
-    const noForumResults = document.getElementById("noForumResults");
-
-    forumSearch.addEventListener("input", function () {
-        const searchText = forumSearch.value.toLowerCase().trim();
-        let visibleForums = 0;
-
-        forumItems.forEach(function (forum) {
-            const forumName = forum.querySelector("h5").textContent.toLowerCase();
-            const matches = forumName.includes(searchText);
-
-            forum.style.display = matches ? "" : "none";
-
-            if (matches) {
-                visibleForums++;
-            }
+    <script>
+        const forumSearch = document.getElementById("forumSearch");
+        const forumItems = document.querySelectorAll(".forum-item");
+        const noForumResults = document.getElementById("noForumResults");
+        forumSearch.addEventListener("input", function () {
+            const searchText = forumSearch.value.toLowerCase().trim();
+            let visibleForums = 0;
+            forumItems.forEach(function (forum) {
+                const forumName = forum.querySelector("h5").textContent.toLowerCase();
+                const matches = forumName.includes(searchText);
+                forum.style.display = matches ? "" : "none";
+                if (matches) {
+                    visibleForums++;
+                }
+            });
+            noForumResults.style.display = visibleForums === 0 ? "" : "none";
         });
-
-        noForumResults.style.display = visibleForums === 0 ? "" : "none";
-    });
-</script>
+    </script>
 </body>
 </html>

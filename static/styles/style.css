@@ -207,3 +207,12 @@ body.dark-mode .alert-danger {
 body.dark-mode .character-counter {
     color: #aaaaaa;
 }
+/* ---- Independent Column Scrolling ---- */
+@media (min-width: 768px) {
+    .forum-column,
+    .message-column,
+    .thread-column {
+        height: calc(100vh - 100px);
+        overflow-y: auto;
+    }
+}
