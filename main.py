@@ -116,6 +116,13 @@ def getDatabase():
     connection.execute("PRAGMA foreign_keys = ON")
     return connection
 
+# ---- Icon Files ----
+@app.route("/icons/<path:filename>")
+def iconFiles(filename):
+    if filename not in ["DeleteDark.png", "DeleteLight.png"]:
+        return flask.abort(404)
+    return flask.send_from_directory("icons", filename)
+
 # ---- Forum Page ----
 @app.route("/main")
 def main():
@@ -201,6 +208,42 @@ def createMessage(forumID):
     connection.close()
     return flask.redirect(f"/forum/{forumID}")
 
+# ---- Delete Message ----
+@app.route("/deleteMessage/<int:messageID>", methods=["POST"])
+def deleteMessage(messageID):
+    if "user" not in flask.session:
+        return flask.redirect("/")
+
+    connection = getDatabase()
+    cursor = connection.cursor()
+    # Getting message details
+    cursor.execute(
+        "SELECT ForumID, CreatedBy FROM Messages WHERE MessageID = ?",
+        (messageID,)
+    )
+    message = cursor.fetchone()
+
+    # Checking message exists
+    if message is None:
+        connection.close()
+        return flask.redirect("/main")
+    
+    forumID = message[0]
+    messageOwner = message[1]
+    # Checking user permissions
+    if messageOwner != flask.session["user"] and flask.session.get("admin") != 1:
+        connection.close()
+        return flask.redirect(f"/forum/{forumID}")
+    # Deleting message
+    cursor.execute(
+        "DELETE FROM Messages WHERE MessageID = ?",
+        (messageID,)
+    )
+
+    connection.commit()
+    connection.close()
+    return flask.redirect(f"/forum/{forumID}")
+
 
 # ---- Create Forum ----
 @app.route("/createForum", methods=["POST"])
@@ -222,21 +265,18 @@ def createForum():
     return flask.redirect("/main")
 
 # ---- Coming Soon Page ----
-
 @app.route("/soon")
 def comingSoon():
     return flask.render_template("CS.html")
 
 
 # ---- Logout ----
-
 @app.route("/logout")
 def logout():
     flask.session.clear()
     return flask.redirect("/")
 
 # ---- Run Application ----
-
 if __name__ == "__main__":
     createDatabase()
     app.run(debug=True, use_reloader=False)

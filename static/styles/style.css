@@ -1,15 +1,11 @@
-
 /* ---- General Styling ---- */
-
 body {
     background-color: #e8f4f5;
     font-family: Arial, sans-serif;
     margin: 0;
 }
 
-
 /* ---- Header ---- */
-
 header {
     background-color: #b8dfe3;
     padding: 20px;
@@ -20,16 +16,11 @@ header h1 {
     margin: 0;
 }
 
-
-
-
 main {
     padding-top: 20px;
 }
 
-
 /* ---- Sections ---- */
-
 section {
     background-color: #ffffff;
     border-radius: 8px;
@@ -46,4 +37,34 @@ form {
     background-color: #ffffff;
     padding: 20px;
     text-align: center;
+}
+/* ---- Message Buttons ---- */
+
+.message-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.message-footer form {
+    background: none;
+    padding: 0;
+    margin: 0;
+}
+
+.icon-button {
+    background: none;
+    border: none;
+    padding: 2px;
+    cursor: pointer;
+}
+
+.message-icon {
+    width: 24px;
+    height: 21px;
+    object-fit: contain;
+}
+
+.icon-button:hover {
+    opacity: 0.7;
 }
