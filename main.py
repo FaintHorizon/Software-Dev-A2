@@ -148,7 +148,7 @@ def forum(forumID):
     # Checking forum exists
     if selectedForum is None:
         connection.close()
-        return flask.abort(404)
+        return flask.redirect("/main") 
 
     # Getting messages for selected forum
     cursor.execute(
@@ -190,7 +190,7 @@ def createMessage(forumID):
     forumExists = cursor.fetchone()
     if forumExists is None:
         connection.close()
-        return flask.abort(404)
+        return flask.redirect("/main")
 
     # Saving message
     cursor.execute(
