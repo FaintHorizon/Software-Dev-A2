@@ -110,14 +110,59 @@ def createDatabase():
     connection.close()
 
     print("Database initialised successfully.")
+# ---- Database Connection ----
+def getDatabase():
+    connection = sqlite3.connect("database.db")
+    connection.execute("PRAGMA foreign_keys = ON")
+    return connection
 
 # ---- Forum Page ----
-
 @app.route("/main")
 def main():
     if "user" not in flask.session:
         return flask.redirect("/")
     return flask.render_template("main.html")
+
+# ---- Forum Functions ----
+
+@app.route("/main")
+def main():
+
+    if "user" not in flask.session:
+        return flask.redirect("/")
+
+    connection = getDatabase()
+
+    cursor = connection.cursor()
+
+    cursor.execute("SELECT * FROM Forums")
+
+    forums = cursor.fetchall()
+
+    connection.close()
+
+    return flask.render_template("main.html", forums=forums)
+
+
+# ---- Create Forum ----
+@app.route("/createForum", methods=["POST"])
+def createForum():
+    if "user" not in flask.session:
+        return flask.redirect("/")
+    forumName = flask.request.form.get("forumName", "").strip()
+
+    if not forumName:
+        return flask.redirect("/main")
+    connection = getDatabase()
+    cursor = connection.cursor()
+    cursor.execute(
+        "INSERT INTO Forums (ForumName, CreatedBy) VALUES (?, ?)",
+        (forumName, flask.session["user"])
+    )
+
+    connection.commit()
+    connection.close()
+    return flask.redirect("/main")
 
 # ---- Coming Soon Page ----
 

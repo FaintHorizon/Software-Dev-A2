@@ -31,13 +31,68 @@
 
             <!-- Forum List -->
             <section class="col-md-3">
+
                 <h2>Forums</h2>
+
+                <!-- Existing Forums -->
+
+                {% for forum in forums %}
+
+                    <div class="card mb-2">
+                        <div class="card-body">
+
+                            <h5>{{ forum[1] }}</h5>
+
+                            <small>
+                                Created by: {{ forum[2] }}
+                            </small>
+
+                        </div>
+                    </div>
+
+                {% else %}
+
+                    <p>No forums have been created yet.</p>
+
+                {% endfor %}
+
+
+                <!-- Create Forum -->
+
+                <form action="/createForum" method="POST">
+
+                    <div class="mb-3">
+
+                        <label for="forumName" class="form-label">
+                            New Forum:
+                        </label>
+
+                        <input type="text"
+                            id="forumName"
+                            name="forumName"
+                            class="form-control"
+                            placeholder="Enter forum name"
+                            maxlength="100"
+                            required>
+
+                    </div>
+
+                    <!-- SUBMIT -->
+
+                    <button type="submit" class="btn btn-outline-primary w-100">
+                        Create Forum
+                    </button>
+
+                </form>
+
             </section>
+
 
             <!-- Messages -->
             <section class="col-md-6">
                 <h2>Messages</h2>
             </section>
+
 
             <!-- Threads -->
             <section class="col-md-3">
