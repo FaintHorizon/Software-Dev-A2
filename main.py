@@ -9,19 +9,26 @@ app = flask.Flask(__name__, template_folder=".")
 
 
 # ---- Authentication Setup ----
+try:
+    # Loading Fernet key
+    with open("FernetKey.json", "r") as file:
+        keyData = json.load(file)
+    fernetKey = keyData["FernetKey"]
+    cipherSuite = Fernet(fernetKey.encode())
+    print("Fernet key loaded successfully.")
 
-fernetKey = input("Please enter your Fernet key:\n")
-cipherSuite = Fernet(fernetKey.encode())
+except (FileNotFoundError, json.JSONDecodeError, KeyError, ValueError):
+    print("Could not load Fernet key from file.")
+    fernetKey = input("Please enter your Fernet key:\n")
+    cipherSuite = Fernet(fernetKey.encode())
 app.secret_key = secrets.token_hex(32)
 
 # ---- Main Page ----
-
 @app.route("/")
 def index():
     return flask.render_template("index.html")
 
 # ---- Login Authentication ----
-
 @app.route("/login", methods=["POST"])
 def login():
     email = flask.request.form.get("email", "").strip().lower()
@@ -43,7 +50,7 @@ def login():
             if storedPassword == password:
                 flask.session["user"] = email
                 flask.session["admin"] = userData["Admin"].get(email, 0)
-
+            
                 return flask.redirect("/main")
         except InvalidToken:
             pass
