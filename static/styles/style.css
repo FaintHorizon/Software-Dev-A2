@@ -1,10 +1,16 @@
 
 /* ---- General Styling ---- */
+html {
+    min-height: 100%;
+    background-color: #e8f4f5;
+}
+
 body {
     background-color: #e8f4f5;
     color: #212529;
     font-family: Arial, sans-serif;
     margin: 0;
+    min-height: 100vh;
 }
 
 /* ---- Header ---- */
@@ -86,51 +92,65 @@ form {
 }
 
 /* ---- Dark Mode ---- */
+html:has(body.dark-mode) {
+    background-color: #111111;
+}
+
 body.dark-mode {
     background-color: #111111;
     color: #ffffff;
 }
-.dark-mode header {
+
+body.dark-mode header {
     background-color: #1c1c1c;
     color: #ffffff;
     border-bottom: 3px solid #a00000;
 }
-.dark-mode section {
+
+body.dark-mode section {
     background-color: #202020;
     color: #ffffff;
 }
-.dark-mode .card {
+
+body.dark-mode .card {
     background-color: #292929;
     color: #ffffff;
     border-color: #444444;
 }
-.dark-mode form {
+
+body.dark-mode form {
     background-color: #202020;
     color: #ffffff;
 }
-.dark-mode .message-footer,
-.dark-mode small,
-.dark-mode p,
-.dark-mode label,
-.dark-mode h2,
-.dark-mode h5 {
+
+body.dark-mode .message-footer,
+body.dark-mode small,
+body.dark-mode p,
+body.dark-mode label,
+body.dark-mode h2,
+body.dark-mode h5 {
     color: #ffffff;
 }
-.dark-mode a {
+
+body.dark-mode a {
     color: #ff5555;
 }
-.dark-mode a:hover {
+
+body.dark-mode a:hover {
     color: #ff8888;
 }
-.dark-mode .form-control {
+
+body.dark-mode .form-control {
     background-color: #292929;
     color: #ffffff;
     border-color: #666666;
 }
-.dark-mode .form-control::placeholder {
+
+body.dark-mode .form-control::placeholder {
     color: #aaaaaa;
 }
-.dark-mode .form-control:focus {
+
+body.dark-mode .form-control:focus {
     background-color: #292929;
     color: #ffffff;
     border-color: #cc3333;
@@ -138,29 +158,32 @@ body.dark-mode {
 }
 
 /* ---- Dark Mode Buttons ---- */
-.dark-mode .btn-outline-primary,
-.dark-mode .theme-toggle {
+body.dark-mode .btn-outline-primary,
+body.dark-mode .theme-toggle {
     background-color: #ffffff;
     color: #111111;
     border-color: #ffffff;
 }
-.dark-mode .btn-outline-primary:hover,
-.dark-mode .theme-toggle:hover {
+
+body.dark-mode .btn-outline-primary:hover,
+body.dark-mode .theme-toggle:hover {
     background-color: #cc2222;
     color: #ffffff;
     border-color: #cc2222;
 }
-.dark-mode .btn-outline-danger {
+
+body.dark-mode .btn-outline-danger {
     color: #ff5555;
     border-color: #ff5555;
 }
-.dark-mode .btn-outline-danger:hover {
+
+body.dark-mode .btn-outline-danger:hover {
     background-color: #cc2222;
     color: #ffffff;
 }
 
 /* ---- Dark Mode Alerts ---- */
-.dark-mode .alert-danger {
+body.dark-mode .alert-danger {
     background-color: #471919;
     color: #ffffff;
     border-color: #8b2525;
