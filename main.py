@@ -259,7 +259,39 @@ def createForum():
         "INSERT INTO Forums (ForumName, CreatedBy) VALUES (?, ?)",
         (forumName, flask.session["user"])
     )
+    connection.commit()
+    connection.close()
+    return flask.redirect("/main")
 
+# ---- Delete Forum ----
+@app.route("/deleteForum/<int:forumID>", methods=["POST"])
+def deleteForum(forumID):
+    if "user" not in flask.session:
+        return flask.redirect("/")
+
+    connection = getDatabase()
+    cursor = connection.cursor()
+    # Checking if forum exists
+    cursor.execute(
+        "SELECT CreatedBy FROM Forums WHERE ForumID = ?",
+        (forumID,)
+    )
+    forum = cursor.fetchone()
+    if forum is None:
+        connection.close()
+        return flask.redirect("/main")
+    
+    # Checking permissions
+    forumOwner = forum[0]
+    if forumOwner != flask.session["user"] and flask.session.get("admin") != 1:
+        connection.close()
+        return flask.redirect("/main")
+    
+    # Deleting forum
+    cursor.execute(
+        "DELETE FROM Forums WHERE ForumID = ?",
+        (forumID,)
+    )
     connection.commit()
     connection.close()
     return flask.redirect("/main")

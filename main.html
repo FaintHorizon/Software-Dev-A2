@@ -31,11 +31,27 @@
                 {% for forum in forums %}
                     <div class="card mb-2">
                         <div class="card-body">
-                            <h5>
-                                <a href="/forum/{{ forum[0] }}">
-                                    {{ forum[1] }}
-                                </a>
-                            </h5>
+
+                            <div class="message-footer">
+                                <h5>
+                                    <a href="/forum/{{ forum[0] }}">
+                                        {{ forum[1] }}
+                                    </a>
+                                </h5>
+                                <!-- Delete Forum Button -->
+                                {% if forum[2] == session["user"] or session.get("admin") == 1 %}
+                                    <form action="/deleteForum/{{ forum[0] }}"
+                                        method="POST"
+                                        onsubmit="return confirm('Are you sure you want to delete this forum? All messages and threads inside it will also be deleted.');">
+                                        <button type="submit" class="icon-button">
+                                            <img src="/icons/DeleteLight.png"
+                                                alt="Delete forum"
+                                                class="message-icon">
+                                        </button>
+                                    </form>
+                                {% endif %}
+                            </div>
+
                             <small>
                                 Created by: {{ forum[2] }}
                             </small>
@@ -44,7 +60,6 @@
                 {% else %}
                     <p>No forums have been created yet.</p>
                 {% endfor %}
-
 
                 <!-- Create Forum -->
                 <form action="/createForum" method="POST">
@@ -60,7 +75,6 @@
                             maxlength="100"
                             required>
                     </div>
-
                     <!-- SUBMIT -->
                     <button type="submit" class="btn btn-outline-primary w-100">
                         Create Forum
@@ -75,7 +89,6 @@
                     <h2>{{ selectedForum[1] }}</h2>
                     <!-- Existing Messages -->
                     {% for message in messages %}
-
                         <div class="card mb-2">
                             <div class="card-body">
                                 <p>{{ message[3] }}</p>
@@ -85,7 +98,7 @@
                                         | {{ message[4] }}
                                     </small>
 
-                                    <!-- Delete Button -->
+                                    <!-- Delete Message Button -->
                                     {% if message[2] == session["user"] or session.get("admin") == 1 %}
                                         <form action="/deleteMessage/{{ message[0] }}"
                                             method="POST"
@@ -137,6 +150,5 @@
             </section>
         </div>
     </main>
-
 </body>
 </html>
