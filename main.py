@@ -1,5 +1,4 @@
 import flask
-import time
 import sqlite3
 import json
 import secrets
