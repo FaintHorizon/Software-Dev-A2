@@ -260,6 +260,44 @@ def createThread(forumID, messageID):
     connection.close()
     return flask.redirect(f"/forum/{forumID}/threads/{messageID}")
 
+# ---- Delete Thread ----
+@app.route("/deleteThread/<int:threadID>", methods=["POST"])
+def deleteThread(threadID):
+    if "user" not in flask.session:
+        return flask.redirect("/")
+
+    connection = getDatabase()
+    cursor = connection.cursor()
+    # Getting thread details
+    cursor.execute("""
+        SELECT Threads.MessageID, Threads.CreatedBy, Messages.ForumID
+        FROM Threads
+        JOIN Messages ON Threads.MessageID = Messages.MessageID
+        WHERE Threads.ThreadID = ?
+    """, (threadID,))
+
+    thread = cursor.fetchone()
+    if thread is None:
+        connection.close()
+        return flask.redirect("/main")
+
+    messageID = thread[0]
+    threadOwner = thread[1]
+    forumID = thread[2]
+    # Checking permissions
+    if threadOwner != flask.session["user"] and flask.session.get("admin") != 1:
+        connection.close()
+        return flask.redirect(f"/forum/{forumID}/threads/{messageID}")
+
+    # Deleting thread
+    cursor.execute(
+        "DELETE FROM Threads WHERE ThreadID = ?",
+        (threadID,)
+    )
+    connection.commit()
+    connection.close()
+    return flask.redirect(f"/forum/{forumID}/threads/{messageID}")
+
 # ---- Create Message ----
 @app.route("/forum/<int:forumID>/createMessage", methods=["POST"])
 def createMessage(forumID):
