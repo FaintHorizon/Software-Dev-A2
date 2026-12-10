@@ -119,28 +119,14 @@ def getDatabase():
 # ---- Forum Page ----
 @app.route("/main")
 def main():
-    if "user" not in flask.session:
-        return flask.redirect("/")
-    return flask.render_template("main.html")
-
-# ---- Forum Functions ----
-
-@app.route("/main")
-def main():
 
     if "user" not in flask.session:
         return flask.redirect("/")
-
     connection = getDatabase()
-
     cursor = connection.cursor()
-
     cursor.execute("SELECT * FROM Forums")
-
     forums = cursor.fetchall()
-
     connection.close()
-
     return flask.render_template("main.html", forums=forums)
 
 
