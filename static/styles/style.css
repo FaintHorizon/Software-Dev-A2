@@ -188,3 +188,22 @@ body.dark-mode .alert-danger {
     color: #ffffff;
     border-color: #8b2525;
 }
+
+/* ---- Character Counter ---- */
+.textarea-container {
+    position: relative;
+}
+.textarea-container textarea {
+    padding-bottom: 30px;
+}
+.character-counter {
+    position: absolute;
+    bottom: 8px;
+    right: 12px;
+    color: #6c757d;
+    font-size: 0.8rem;
+    pointer-events: none;
+}
+body.dark-mode .character-counter {
+    color: #aaaaaa;
+}
