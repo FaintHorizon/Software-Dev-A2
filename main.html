@@ -290,5 +290,21 @@
             noForumResults.style.display = visibleForums === 0 ? "" : "none";
         });
     </script>
+    <!-- ---- Auto Scroll to Bottom ---- -->
+    <script>
+        function scrollColumnToBottom(columnClass) {
+            const column = document.querySelector("." + columnClass);
+
+            if (column) {
+                column.scrollTop = column.scrollHeight;
+            }
+        }
+
+        // Scroll Messages to the newest message
+        scrollColumnToBottom("message-column");
+
+        // Scroll Threads to the newest reply
+        scrollColumnToBottom("thread-column");
+    </script>
 </body>
 </html>
