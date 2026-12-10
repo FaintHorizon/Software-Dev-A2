@@ -122,6 +122,7 @@ def main():
 
     if "user" not in flask.session:
         return flask.redirect("/")
+    
     connection = getDatabase()
     cursor = connection.cursor()
     cursor.execute("SELECT * FROM Forums")
@@ -130,13 +131,83 @@ def main():
     return flask.render_template("main.html", forums=forums)
 
 
+# ---- Selected Forum ----
+@app.route("/forum/<int:forumID>")
+def forum(forumID):
+    if "user" not in flask.session:
+        return flask.redirect("/")
+
+    connection = getDatabase()
+    cursor = connection.cursor()
+    # Getting selected forum
+    cursor.execute(
+        "SELECT * FROM Forums WHERE ForumID = ?",
+        (forumID,)
+    )
+    selectedForum = cursor.fetchone()
+    # Checking forum exists
+    if selectedForum is None:
+        connection.close()
+        return flask.abort(404)
+
+    # Getting messages for selected forum
+    cursor.execute(
+        "SELECT * FROM Messages WHERE ForumID = ? ORDER BY CreatedAt",
+        (forumID,)
+    )
+    messages = cursor.fetchall()
+    # Getting all forums for the sidebar
+    cursor.execute("SELECT * FROM Forums")
+    forums = cursor.fetchall()
+
+    connection.close()
+    return flask.render_template(
+        "main.html",
+        forums=forums,
+        selectedForum=selectedForum,
+        messages=messages
+    )
+
+
+# ---- Create Message ----
+@app.route("/forum/<int:forumID>/createMessage", methods=["POST"])
+def createMessage(forumID):
+    if "user" not in flask.session:
+        return flask.redirect("/")
+
+    messageContent = flask.request.form.get("messageContent", "").strip()
+    # Checking message is not empty
+    if not messageContent:
+        return flask.redirect(f"/forum/{forumID}")
+    
+    connection = getDatabase()
+    cursor = connection.cursor()
+    # Checking selected forum exists
+    cursor.execute(
+        "SELECT ForumID FROM Forums WHERE ForumID = ?",
+        (forumID,)
+    )
+    forumExists = cursor.fetchone()
+    if forumExists is None:
+        connection.close()
+        return flask.abort(404)
+
+    # Saving message
+    cursor.execute(
+        "INSERT INTO Messages (ForumID, CreatedBy, Content) VALUES (?, ?, ?)",
+        (forumID, flask.session["user"], messageContent)
+    )
+    connection.commit()
+    connection.close()
+    return flask.redirect(f"/forum/{forumID}")
+
+
 # ---- Create Forum ----
 @app.route("/createForum", methods=["POST"])
 def createForum():
     if "user" not in flask.session:
         return flask.redirect("/")
     forumName = flask.request.form.get("forumName", "").strip()
-
     if not forumName:
         return flask.redirect("/main")
     connection = getDatabase()
