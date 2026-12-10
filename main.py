@@ -119,7 +119,7 @@ def getDatabase():
 # ---- Icon Files ----
 @app.route("/icons/<path:filename>")
 def iconFiles(filename):
-    if filename not in ["DeleteDark.png", "DeleteLight.png"]:
+    if filename not in ["DeleteDark.png", "DeleteLight.png", "threadlight.png", "threaddark.png"]:
         return flask.abort(404)
     return flask.send_from_directory("icons", filename)
 
@@ -175,6 +175,90 @@ def forum(forumID):
         messages=messages
     )
 
+
+# ---- View Threads ----
+@app.route("/forum/<int:forumID>/threads/<int:messageID>")
+def viewThreads(forumID, messageID):
+    if "user" not in flask.session:
+        return flask.redirect("/")
+
+    connection = getDatabase()
+    cursor = connection.cursor()
+    # Checking selected forum
+    cursor.execute(
+        "SELECT * FROM Forums WHERE ForumID = ?",
+        (forumID,)
+    )
+    selectedForum = cursor.fetchone()
+    if selectedForum is None:
+        connection.close()
+        return flask.redirect("/main")
+    
+    # Checking selected message
+    cursor.execute(
+        "SELECT * FROM Messages WHERE MessageID = ? AND ForumID = ?",
+        (messageID, forumID)
+    )
+    selectedMessage = cursor.fetchone()
+    if selectedMessage is None:
+        connection.close()
+        return flask.redirect(f"/forum/{forumID}")
+    
+    # Getting messages for selected forum
+    cursor.execute(
+        "SELECT * FROM Messages WHERE ForumID = ? ORDER BY CreatedAt",
+        (forumID,)
+    )
+    messages = cursor.fetchall()
+    # Getting threads for selected message
+    cursor.execute(
+        "SELECT * FROM Threads WHERE MessageID = ? ORDER BY CreatedAt",
+        (messageID,)
+    )
+    threads = cursor.fetchall()
+    # Getting all forums for sidebar
+    cursor.execute("SELECT * FROM Forums")
+    forums = cursor.fetchall()
+    connection.close()
+    return flask.render_template(
+        "main.html",
+        forums=forums,
+        selectedForum=selectedForum,
+        messages=messages,
+        selectedMessage=selectedMessage,
+        threads=threads
+    )
+
+# ---- Create Thread ----
+@app.route("/forum/<int:forumID>/threads/<int:messageID>/createThread", methods=["POST"])
+def createThread(forumID, messageID):
+    if "user" not in flask.session:
+        return flask.redirect("/")
+    
+    threadContent = flask.request.form.get("threadContent", "").strip()
+    if not threadContent:
+        return flask.redirect(f"/forum/{forumID}/threads/{messageID}")
+
+    connection = getDatabase()
+    cursor = connection.cursor()
+    # Checking selected message exists in forum
+    cursor.execute(
+        "SELECT MessageID FROM Messages WHERE MessageID = ? AND ForumID = ?",
+        (messageID, forumID)
+    )
+    messageExists = cursor.fetchone()
+    if messageExists is None:
+        connection.close()
+        return flask.redirect(f"/forum/{forumID}")
+
+    # Saving thread
+    cursor.execute(
+        "INSERT INTO Threads (MessageID, CreatedBy, Content) VALUES (?, ?, ?)",
+        (messageID, flask.session["user"], threadContent)
+    )
+    connection.commit()
+    connection.close()
+    return flask.redirect(f"/forum/{forumID}/threads/{messageID}")
 
 # ---- Create Message ----
 @app.route("/forum/<int:forumID>/createMessage", methods=["POST"])
