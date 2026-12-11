@@ -138,7 +138,7 @@ The users would like data to be retained between sessions, quick updates, intern
 
 ## Flowchart
 
-[Insert system flowchart here.]
+<img src=".\Imgs\SDA2 Flowchart.png" alt="Flowchart"><br>
 
 ## Decomposition Diagram
 
@@ -256,7 +256,25 @@ If I were to do a project like this again, the main area I would want to improve
 
 # Installation and Deployment
 
-[Add installation instructions, dependencies, repository link and deployment link.]
+### Requirements
+- Python
+- Python Libaries
+    - Flask
+    - SQLite3
+    - Cyrptography
+    - Secrets
+    - JSON
+- A clone of the repository
+- (Optional) Prexisting User credentials and Fernet Key (Availble in the submited project evaluation document)
+
+### Instalation
+
+1. Clone the Repository from github
+2. Install the stated python libarys
+3. Use the Usercreator script in terminal to generate a new fernet key and your first user
+4. Configuer Fernetkey.json as shown at the top of readme making sure is on the gitignore list
+5. Check the user creator worked by looking in authuser.json
+6. Run main.py and go to the local address shown in terminal
 
 # References and Credits
 
