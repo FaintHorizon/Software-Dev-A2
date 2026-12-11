@@ -49,7 +49,7 @@ All user accounts must use the same Fernet key. Otherwise, the key would need to
 
 # Introduction and Project Overview
 
-[Add a description of the project, its purpose and the problem it aims to solve.]
+This project is a bassic forum board. With administrative functions, light and dark mode, different users, persistent post history using a sqlite3 database, 
 
 # User Profiles
 
