@@ -49,7 +49,15 @@ All user accounts must use the same Fernet key. Otherwise, the key would need to
 
 # Introduction and Project Overview
 
-This project is a bassic forum board. With administrative functions, light and dark mode, different users, persistent post history using a sqlite3 database, 
+This project is a basic forum board. With administrative functions, light and dark mode, multiple users and persistent post history using an SQLite3 database.
+
+As a forum board so over direct messaging its more of a community, multiple users all contributing their own slice of life and perspective. The different sections breaking down into forums, messages and threads allow topics to flow more easily and avoid getting sidetracked.
+
+Treat a forum as the overarching category, say automotive. Then in messages you can have your individual discussions. One may be about a new law being introduced, another about the latest releases from a certain manufacturer etc. Then you have threads, this is more where the actual discussion is meant to happen. Say we have a message in automotive about record breakers, the thread will be the actual discussion, talking about the Veyron hitting 300 as the first production car, the back and forth between Rimac and Koenigsegg of breaking each other's records every other month etc.
+
+This is possible as anyone can create any forum or message, so they are not limited to discussions that already exist and were made by the admins. This allows the community to develop its own topics rather than relying on administrators to create everything beforehand.
+
+Further functionality may include things like image embedding, but for now this can be done by just using a link to a site like YouTube for video or Imgur for images.
 
 # User Profiles
 
