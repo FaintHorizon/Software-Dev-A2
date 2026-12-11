@@ -101,7 +101,12 @@ The users would like data to be retained between sessions, quick updates, intern
 
 ### Non-Functional requirments
 
-
+- The application should have a simple understandable interface
+- The application should have both light and dark themes
+- User data and forum content should be retained when application is restarted
+- Access to admin panel is restricted to only admins
+- The applications should support multiple users accessing shared forum content
+- Messeges and threads should have a maximum character limit of 2000 characters
 
 # Design and System Architecture
 
