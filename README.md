@@ -224,7 +224,35 @@ If I were to do a project like this again, the main area I would want to improve
 
 # Technologies, Tools and Methods
 
-[Compare the technologies, tools and development methods considered. Explain why the selected options were used.]
+### List of tools Used
+
+- Python
+- HTML
+- CSS
+- Javascript
+- Bootstrap 5
+- Jinja
+- Python Libarys and Moduels
+    - Flask
+    - SQLite3
+    - Cyrptography
+    - Secrets
+    - JSON
+
+### Development Tools
+
+- Visual Studio Code
+- Github and GIT
+- Browser Development Tools
+- Affinity Designer 
+
+### Methods
+
+- Agile Development
+- Kanban
+- Relational Database Design
+- Client Side and Server Side validation
+- Iterative Devlopment
 
 # Installation and Deployment
 
