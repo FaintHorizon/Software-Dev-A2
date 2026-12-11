@@ -22,15 +22,22 @@
 
     <!-- ---- Header ---- -->
     <header class="position-relative">
-        <a href="/logout" class="btn btn-outline-danger position-absolute start-0 top-50 translate-middle-y ms-3">
-            Logout
-        </a>
+        <div class="position-absolute start-0 top-50 translate-middle-y ms-3 d-flex gap-2">
+            <a href="/logout" class="btn btn-outline-danger">
+                Logout
+            </a>
+            {% if session.get("admin") == 1 %}
+                <a href="/admin" class="btn btn-outline-primary">
+                    Admin Panel
+                </a>
+            {% endif %}
+        </div>
+
         <h1>Forum Board</h1>
         <button type="button" id="themeToggle" class="btn btn-outline-primary theme-toggle">
             Dark Mode
         </button>
     </header>
-
     <!-- ---- Main Layout ---- -->
     <main class="container-fluid">
         <div class="row">

@@ -136,6 +136,25 @@ def main():
     connection.close()
     return flask.render_template("main.html", forums=forums)
 
+# ---- Admin Panel ----
+@app.route("/admin")
+def admin():
+    if "user" not in flask.session:
+        return flask.redirect("/")
+
+    if flask.session.get("admin") != 1:
+        return flask.redirect("/main")
+    
+    # Loading user details
+    with open("AuthUser.json", "r") as file:
+        userData = json.load(file)
+    users = userData["Users"]
+    admins = userData["Admin"]
+    return flask.render_template(
+        "admin.html",
+        users=users,
+        admins=admins
+    )
 
 # ---- Selected Forum ----
 @app.route("/forum/<int:forumID>")
