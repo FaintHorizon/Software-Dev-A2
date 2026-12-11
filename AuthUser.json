@@ -6,8 +6,7 @@
         "boba1@fakemail.com": "gAAAAABrGp9gh75E_fE3ezyfCS-W0kqi5kAwipSS8BDi2dRqh4v_GP9pkHHZdw_KJeoHR3TNLsiFFPCPnO1QtnHPuuiYASkrob9CFVhXP5wrNoohOeo-who=",
         "ochildren@thebadseeds.com": "gAAAAABrGz06-shBemhVCkDUhjybGrAHBRHx5tWimV4xQJ-fpCX05Lt9lMtpIgFZ42mRPKsqDkQBJ09iV7kORnPGcUXhwguW1LAVAfx9AVGHW6BngqnxMNU=",
         "deleteme1@testuser.com": "gAAAAABrG0DPsknJXitneme6K8KKpxZimKLuDop8hVvc4-wvkMddlKuDKdXLsln8diMLf8rU22ab8ac6PjIbn4qcWG68vbFFZw==",
-        "deleteme2@testuser.com": "gAAAAABrG0Dh_uL6Qx6rUl2E0FtOdOm21bQAuWmNEi-4kb3AHy3f76i6T4uwSzkxNveiSLBd-COXT54gmXXT-2HkZTIiMrP9VQ==",
-        "deleteme3@testuser.com": "gAAAAABrG0D2atFeMAcOMAgfkbbK60p2_7_WCumF0c_JYGcQB2nmwij9XUT12CzFO9wDaf2GO885rt4A0bCgKtrQiJ18vcs6KA=="
+        "deleteme2@testuser.com": "gAAAAABrG0Dh_uL6Qx6rUl2E0FtOdOm21bQAuWmNEi-4kb3AHy3f76i6T4uwSzkxNveiSLBd-COXT54gmXXT-2HkZTIiMrP9VQ=="
     },
     "Admin": {
         "pinacolada@escape.com": 1,
@@ -16,7 +15,6 @@
         "boba1@fakemail.com": 0,
         "ochildren@thebadseeds.com": 1,
         "deleteme1@testuser.com": 0,
-        "deleteme2@testuser.com": 0,
-        "deleteme3@testuser.com": 0
+        "deleteme2@testuser.com": 0
     }
 }

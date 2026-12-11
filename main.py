@@ -156,6 +156,58 @@ def admin():
         admins=admins
     )
 
+# ---- Delete User ----
+@app.route("/admin/deleteUser/<userEmail>", methods=["POST"])
+def deleteUser(userEmail):
+    if "user" not in flask.session:
+        return flask.redirect("/")
+
+    if flask.session.get("admin") != 1:
+        return flask.redirect("/main")
+
+    # Prevent deleting the current admin
+    if userEmail == flask.session["user"]:
+        return flask.redirect("/admin")
+
+    # Loading user details
+    with open("AuthUser.json", "r") as file:
+        userData = json.load(file)
+    # Checking user exists and is not an admin
+    if userEmail not in userData["Users"]:
+        return flask.redirect("/admin")
+
+    if userData["Admin"].get(userEmail, 0) == 1:
+        return flask.redirect("/admin")
+    
+    # Deleting user's messages and threads
+    connection = getDatabase()
+    cursor = connection.cursor()
+
+    try:
+        # Delete threads created by the user
+        cursor.execute(
+            "DELETE FROM Threads WHERE CreatedBy = ?",
+            (userEmail,)
+        )
+        # Delete messages created by the user
+        cursor.execute(
+            "DELETE FROM Messages WHERE CreatedBy = ?",
+            (userEmail,)
+        )
+        connection.commit()
+    except Exception:
+        connection.rollback()
+        raise
+
+    finally:
+        connection.close()
+    # Removing user from authentication file
+    del userData["Users"][userEmail]
+    userData["Admin"].pop(userEmail, None)
+    with open("AuthUser.json", "w") as file:
+        json.dump(userData, file, indent=4)
+    return flask.redirect("/admin")
+
 # ---- Selected Forum ----
 @app.route("/forum/<int:forumID>")
 def forum(forumID):

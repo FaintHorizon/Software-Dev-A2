@@ -50,6 +50,19 @@
                                     <small>Standard User</small>
                                 {% endif %}
                             </div>
+
+                            <!-- Delete User Button -->
+                            {% if admins.get(email, 0) != 1 and email != session["user"] %}
+                                <form action="/admin/deleteUser/{{ email }}" method="POST"
+                                    onsubmit="return confirm('Are you sure you want to delete this user? Their messages and replies will also be deleted.');">
+                                    <button type="submit" class="icon-button">
+                                        <img src="/icons/DeleteLight.png"
+                                            data-light-src="/icons/DeleteLight.png"
+                                            data-dark-src="/icons/DeleteDark.png"
+                                            alt="Delete user" class="message-icon">
+                                    </button>
+                                </form>
+                            {% endif %}
                         </div>
                     </div>
                 </div>
@@ -74,6 +87,15 @@
             localStorage.setItem("theme", theme);
             updateThemeButton();
         });
+
+        function updateIcons() {
+        const darkMode = document.body.classList.contains("dark-mode");
+
+        document.querySelectorAll(".message-icon").forEach(function (icon) {
+            icon.src = darkMode ? icon.dataset.darkSrc : icon.dataset.lightSrc;
+        });
+    }
     </script>
+    
 </body>
 </html>
