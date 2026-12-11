@@ -309,6 +309,10 @@ def createThread(forumID, messageID):
     if not threadContent:
         return flask.redirect(f"/forum/{forumID}/threads/{messageID}")
 
+    # Checking thread length
+    if len(threadContent) > 2000:
+        return "Thread cannot exceed 2000 characters.", 400
+
     connection = getDatabase()
     cursor = connection.cursor()
     # Checking selected message exists in forum
@@ -378,6 +382,10 @@ def createMessage(forumID):
     # Checking message is not empty
     if not messageContent:
         return flask.redirect(f"/forum/{forumID}")
+
+    # Checking message length
+    if len(messageContent) > 2000:
+        return "Message cannot exceed 2000 characters.", 400
     
     connection = getDatabase()
     cursor = connection.cursor()
