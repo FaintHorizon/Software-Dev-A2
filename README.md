@@ -189,15 +189,30 @@ The users would like data to be retained between sessions, quick updates, intern
 
 ## Development Process
 
-[Explain how tasks were planned, organised, implemented and tracked.]
+The project was developed using an agile methodology, working through feature by feature over having everything ready in one go. This allowed each feature to be devolped and tested before moving onto the next one.
+
+This was aided by the use of a kanban board allowing the easy organisation of items into stages, such as backlog, in progress, completed, and review. I refered back to this board throughout the project to keep an eye on my progress and what needed to be done next.
 
 # System Evaluation
 
-[Evaluate how well the finished application meets the original requirements. Include strengths and limitations.]
+Overall I would say this project worked out well, I met all the system requirements thought there are a couple of pain points. 
+
+The first is no real time update is a little annoying causing users to have to refresh or switch to a different version then back. This could be fixed by using a fetch command in javascript for periodic polling, or websockets to notify the user when to refresh if the database gets updated.
+
+The second is just upon looking at it for long enough the naming of the catagories could be imporved this is a relativly simple fix just jumping through the pages and code switching out a messeges to post here and there. This would make the naming scheme more conventional as it would be Forum, Post, Thread over forum, messeges, thread. As the messeges do act alot more like a post then a continued chat
+
+As this is only a prototype its not fully deployed anywhere and runs entierly localy, which works fine for prototyping but would maybe require some tunning to get working in a deployed enviroment.
+
+This also means that for a relativly static setup the security method is fine, but for full deployment realisticaly the password hashing should be changed to use something like Argon2ID (PyCryptography, 2014) over Fernet so keys arnt needing to be juggled as much and the flask session key would need some more protection.
+
+Finaly for full deployment there should be a way for users to create and validate their own accounts, and admins to promote users to admmin.
+Currently the only way to create an account is to run the accountcreation program which will update the json with relative details and hashed passwords.
+
+A few extra bits would be nice having things like image or video support, filtering on the forums maybe tags you can add when creating them. An implementation of account recovery so if a user forgets a password its possible to reset it without just manually editing the JSON.
 
 # Reflection
 
-[Discuss individual contributions, development challenges, decisions made, project management and skills gained.]
+The project has been a good learning experience, working on a larger application then previous work meant I had to consider more how the different parts meshed together.
 
 # Technologies, Tools and Methods
 
@@ -209,4 +224,4 @@ The users would like data to be retained between sessions, quick updates, intern
 
 # References and Credits
 
-[Add references for external resources, libraries, tutorials and any third-party code used. Use Harvard referencing where appropriate.]
+PyCryptography (2014). Fernet (symmetric encryption) — Cryptography 2.9.DEV1 documentation. Cryptography.io. Available at: https://cryptography.io/en/latest/fernet/ [Accessed 11 Dec. 2026].
