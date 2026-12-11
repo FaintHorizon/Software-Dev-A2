@@ -142,7 +142,7 @@ The users would like data to be retained between sessions, quick updates, intern
 
 ## Decomposition Diagram
 
-[Insert decomposition diagram here.]
+<img src=".\Imgs\SDA2 Decomp.png" alt="Decomp"><br>
 
 # Implementation
 
