@@ -204,7 +204,7 @@ If you are not an admin you can only delete your own messegs that is controlled 
 
 ## Kanban Board
 
-[Insert a link or screenshots of the project task board here.]
+<img src=".\Imgs\Kanban Board.png" alt="Kanban Board"><br><br>
 
 ## Development Process
 
