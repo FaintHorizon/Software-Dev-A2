@@ -146,7 +146,26 @@ The users would like data to be retained between sessions, quick updates, intern
 
 # Implementation
 
-[Add screenshots, explanations and relevant code examples demonstrating the implementation of the main features.]
+### Light vs Dark mode
+For the light mode I went for light blue and white compared to dark with blacks and reds
+<img src=".\Imgs\Light Mode vs Dark Mode.png" alt="Light and dark mode exhibition"><br><br>
+
+### Login and Authentication
+The login authentication is controlled by this section of code it decrypts the stored password for the requested account and compares it agaisnt the user submited if it mathes it will move you onto the main page
+
+<img src=".\Imgs\Login Auth.png" alt="Login Authentication"><br><br>
+
+### Admin Dashboard
+The admin panel is controlled by this mainly it makes sure that A) the user accessing it is an admin and B) that they dont delete another admin accounts
+The lower half of the code goes through removing their threads, messeges and finaly from the authuser.json file
+
+<img src=".\Imgs\Admin Panel.png" alt="Admin Panel"><br><br>
+
+### User Deletion controls
+
+If you are not an admin you can only delete your own messegs that is controlled by the code arround line 361-364 which checks if either A) you own it or B) you are an admin displaying the delete button if you are one, the other or both
+
+<img src=".\Imgs\Forum Board.png" alt="Forum Board"><br><br>
 
 # Testing
 
