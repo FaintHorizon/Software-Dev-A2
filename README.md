@@ -212,7 +212,15 @@ A few extra bits would be nice having things like image or video support, filter
 
 # Reflection
 
-The project has been a good learning experience, working on a larger application then previous work meant I had to consider more how the different parts meshed together.
+The project has been a good learning experience. Working on a larger application than previous work meant I had to consider more carefully how the different parts fitted together.
+
+One of the main learning points was working with SQLite and Flask. While I have previous experience in Python, these were new frameworks and technologies for me. Learning things like how information is passed between Python and HTML using Jinja, how to write to a database from Python, and how to set it up so it doesn't wipe the database every time it is used.
+
+A challenge was keeping the different parts working together. Due to the incremental development, this was easier, as you generally knew where to look when something broke, and it allowed for easier testing during development. However, in hindsight, spending more time planning the project, researching how best to organise the database and considering how the different modules would interact could have made the road to the end a little smoother.
+
+Using tools like a Kanban board allowed me to keep the work in a somewhat organised fashion and helped stop less obvious tasks from falling to the side.
+
+If I were to do a project like this again, the main area I would want to improve is security. Replacing the current Fernet-based password encryption with a proper password-hashing method would be one of the biggest improvements. Overall, though, I am happy with how this project worked out and believe I have met the requirements set out in the brief.
 
 # Technologies, Tools and Methods
 
