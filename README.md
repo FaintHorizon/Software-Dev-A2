@@ -108,17 +108,33 @@ The users would like data to be retained between sessions, quick updates, intern
 - The applications should support multiple users accessing shared forum content
 - Messeges and threads should have a maximum character limit of 2000 characters
 
+## User stories
+
+### Sasha
+
+- As a User i want messeges to be saved so that I can return to a previous conversation
+- As a User I want to be able to switch between light and dark themes to use what is the most comfterble
+
+### Bob
+
+- As a user I want to be able to create threads so conversations can branch without disrupting the flow
+- As a user I want to be able to create forums  so new topics can easily be discused
+
+### Admin
+
+- As an admin I want to easily be able to manage the content and the users
+
 # Design and System Architecture
 
 ## System Flow
 
 - User logs in.
-- User selects which board they want to message on or creates a new board.
-- User can send a message in that board or start a thread.
+- User selects which Forum they want to message on or creates a new Forum.
+- User can send a message in that forum or start a thread.
 - User can message within that thread.
 - Messages should automatically update.
-- A user should be able to delete their own comment.
-- An administrator should be able to delete any comment.
+- A user should be able to delete their own content.
+- An administrator should be able to delete any content.
 
 ## Flowchart
 
