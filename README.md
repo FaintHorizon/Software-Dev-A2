@@ -87,7 +87,21 @@ The rough overview of this project is a messaging board allowing users to create
 
 The users would like data to be retained between sessions, quick updates, internal threads and different colour schemes.
 
-[Add refined functional and non-functional requirements and user stories.]
+### Functional requirements
+
+- Users log in with account credentials
+- Users must create new forums
+- Users must create messeges within forums
+- Users must create threaded replys within messeges
+- Users must be able to delte their own messeges, threads and forums
+- Admins must be able to delete content created by other users or admins
+- Admins must be able to manage and delete user accounts
+- Users must be able to switch between light and dark themes
+- Forums, Messeges and Threads must persist between sessions
+
+### Non-Functional requirments
+
+
 
 # Design and System Architecture
 
@@ -122,7 +136,7 @@ The users would like data to be retained between sessions, quick updates, intern
 ## Task List
 
 ### Persistent Messaging
-- Decide on a database format.
+- SQLite3 For the database managment
 
 ### User Interface
 - Use Flask.
